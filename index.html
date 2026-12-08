@@ -57,7 +57,48 @@
             closingGrid.appendChild(closing);
           }
 
-          // Fix the hero image's Windows-style backslash path.
+          // Add the supplied images to the two choice cards, keeping their framing consistent.
+          const choiceImages = [
+            { choice: 'free', src: 'assets/single.png', alt: 'Single comfort option' },
+            { choice: 'paid', src: 'assets/VIP.png', alt: 'VIP private comfort option' }
+          ];
+          choiceImages.forEach(function (item) {
+            const card = doc.querySelector('.choice[data-choice="' + item.choice + '"]');
+            if (!card || card.querySelector('.choice-art')) return;
+            const image = doc.createElement('img');
+            image.src = item.src;
+            image.alt = item.alt;
+            image.className = 'choice-art';
+            card.insertBefore(image, card.firstChild);
+          });
+
+          const choiceStyle = doc.createElement('style');
+          choiceStyle.textContent = `
+            .choice { overflow: hidden; }
+            .choice .choice-art {
+              display: block;
+              width: calc(100% + 52px);
+              height: clamp(150px, 18vw, 220px);
+              margin: -26px -26px 20px;
+              object-fit: contain;
+              object-position: center;
+              background: #211f1b;
+              border-radius: 16px 16px 0 0;
+            }
+            .choice .tick {
+              top: 14px;
+              right: 14px;
+              padding: 5px 10px;
+              border-radius: 999px;
+              background: rgba(30, 28, 25, .82);
+            }
+            @media (max-width: 700px) {
+              .choice .choice-art { height: 190px; }
+            }
+          `;
+          doc.head.appendChild(choiceStyle);
+
+          // Fix any remaining Windows-style image paths.
           doc.querySelectorAll('img').forEach(function (img) {
             const src = img.getAttribute('src');
             if (src && src.indexOf('\\') !== -1) {
@@ -65,7 +106,7 @@
             }
           });
         } catch (error) {
-          console.error('GIF correction failed:', error);
+          console.error('Page image setup failed:', error);
         }
       });
     }());
