@@ -93,16 +93,18 @@
           const choiceStyle = doc.createElement('style');
           choiceStyle.textContent = `
             .choice-result-art {
+              display: block;
               width: min(100%, 520px);
-              max-height: 340px;
+              height: 300px;
               margin: 0 auto 24px;
               object-fit: contain;
-              border-radius: 16px;
-              background: #f3eddf;
-              box-shadow: 0 12px 30px rgba(40, 32, 10, .12);
+              border: 0;
+              border-radius: 0;
+              background: transparent;
+              box-shadow: none;
             }
             @media (max-width: 700px) {
-              .choice-result-art { max-height: 260px; margin-bottom: 18px; }
+              .choice-result-art { height: 220px; margin-bottom: 18px; }
             }
           `;
           doc.head.appendChild(choiceStyle);
